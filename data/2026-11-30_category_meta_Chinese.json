@@ -1,0 +1,112 @@
+{
+  "keywords": [
+    "generative recommendation"
+  ],
+  "keyword_match_mode": "all_words",
+  "keyword_match_mode_note": "phrase=整句连续子串(最严); all_words=短语内每个词都出现(默认); any_word=短语内任一词出现",
+  "language": "Chinese",
+  "categories_meta_buckets": "论文按 arXiv 标签与 CATEGORIES 的交集分桶；JSONL 中 categories[0] 为「CATEGORIES 顺序下首个命中标签」（与 arXiv 声明顺序可能不同）；每主分区最多保留 10 条。",
+  "categories_env_order": [
+    "cs.IR",
+    "cs.CL",
+    "cs.LG",
+    "cs.AI",
+    "cs.SI"
+  ],
+  "categories_env": [
+    "cs.AI",
+    "cs.CL",
+    "cs.IR",
+    "cs.LG",
+    "cs.SI"
+  ],
+  "aggregate_revision": 2,
+  "stats_note": "unique_papers_in_input：进入本脚本时的 JSONL 行数（去重后）。jsonl_output_line_count：写回 *_AI_enhanced_*.jsonl 的行数（按主分区每区最多 10 篇）。各 categories.*.titles_in_category：该分区 meta 桶内当日全部相关论文，不是输出 JSONL；同一篇可因多标签出现在多个分区，故各分区 paper_count 之和可能大于 unique_papers_in_input。",
+  "unique_papers_in_input": 7,
+  "jsonl_output_line_count": 7,
+  "total_papers_before_filter": 7,
+  "all_papers_inventory": [
+    {
+      "id": "2611.41578",
+      "title": "From Category to Venue: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2611.41409",
+      "title": "LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2611.41084",
+      "title": "Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2611.40864",
+      "title": "Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2611.40349",
+      "title": "Does Positional Encoding Matter for Semantic ID-based Generative Recommendation?",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2611.40719",
+      "title": "When Agreement Hides Disagreement: Are We Evaluating LLM Judges Fairly?",
+      "primary_category": "cs.AI"
+    },
+    {
+      "id": "2611.40230",
+      "title": "Closed-loop weld lobe development in resistance spot welding using large language models",
+      "primary_category": "cs.AI"
+    }
+  ],
+  "categories": {
+    "cs.AI": {
+      "summary": "本次cs.AI分类下的生成式推荐相关研究延续了此前领域向产业落地侧倾斜的整体演进脉络，相较于此前聚焦端侧小模型可信评估、医疗垂直场景规则对齐的研究方向，本次新收录成果首次集中向生成式推荐的核心基础组件梳理、POI等细分垂直推荐场景的性能突破方向延展，同时溢出覆盖大语言模型评测范式优化、制造工业大模型落地的跨领域关联研究，进一步拓宽了生成式推荐技术体系的辐射边界。\n\n生成式推荐核心技术维度形成了三类明确的落地导向进展：其一为面向基于码本的语义ID（SID）这一实用化关键接口的首次系统性复盘，相关研究梳理了该类技术的发展脉络，提炼出当前落地阶段存在的五大核心瓶颈，明确SID的实际效用由多维度场景条件共同决定，同时提出了该子方向的未来核心研究议程，填补了此前语义ID技术路线缺乏全局落地指引的空白。其二是两款定制化生成推荐框架均通过轻量化微调路径实现了显著性能跃升，针对POI推荐场景提出的AlignGPR渐进式类别协作语义对齐生成框架仅需对1.5B参数大模型做监督微调，即可在三个真实数据集上取得最高15.99%的MRR相对提升；另一款基于决策大模型的Jev-GR框架通过自回归预测语义ID完成推荐，在两个亚马逊公开数据集上较最优基线实现召回率的显著提升，大幅降低了生成式推荐的场景适配成本。\n\n此外本次收录的跨领域关联研究还为生成式推荐的可信评估体系补全提供了重要参考：针对当前LLM评判器评测范式的普遍缺陷，相关研究指出主流基于单一合并人类标签的一致性评估方法会忽略标注者内部分歧，普遍高估大模型评判性能，据此提出的共识感知评估框架CSJE可有效避免这类误导性结论，可为后续生成式推荐生成结果的自动评测体系优化提供可靠路径。同期溢出的大语言模型工业落地研究验证了无需专项训练仅靠迭代反馈即可实现制造工艺窗口预测的可行性，也为生成式推荐对接实体产业场景的冷启动适配提供了可复用的技术思路。",
+      "matched_count": 5,
+      "paper_count_in_bucket": 5,
+      "titles_in_category": [
+        "From Category to Venue: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation",
+        "Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation",
+        "Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck",
+        "When Agreement Hides Disagreement: Are We Evaluating LLM Judges Fairly?",
+        "Closed-loop weld lobe development in resistance spot welding using large language models"
+      ],
+      "continuity_from_date": "2026-11-24"
+    },
+    "cs.CL": {
+      "summary": "当前cs.CL领域的生成式推荐研究延续了此前从通用消费场景向各类垂直细分场景延伸的整体发展脉络，本次新增的研究将生成式推荐的落地边界进一步拓展到了位置服务场景，针对现有大语言模型基POI（兴趣点）推荐方法普遍存在的类别语义错位、跨类用户偏好关联不足的共性缺陷，提出了名为AlignGPR的渐进式类别协作语义对齐生成式POI推荐框架。\n\n这套方案跳出了过往生成式推荐依赖超大参数量大模型全参数微调才能取得性能突破的固化思路，仅在1.5B参数量级的基础大模型上完成针对性监督微调，即可通过分层的类别协作机制完成不同维度语义特征的对齐融合，在三个真实位置服务数据集上的测试结果显示，其MRR指标较当前最优基线最高提升15.99%，实现了极低训练成本下的性能跃升。\n\n不同于此前收录的面向法律尽调这类高专业门槛B端服务场景的生成式推荐方案，本次研究直接面向普通用户的线下出行、本地生活消费需求做技术优化，突破了过往小参数量大模型应用于POI推荐时性能弱于传统基线的行业瓶颈，为后续生成式推荐在各类生活服务类垂直场景的轻量化落地提供了可复用的语义对齐技术路径。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "From Category to Venue: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation"
+      ],
+      "continuity_from_date": "2026-11-25"
+    },
+    "cs.IR": {
+      "summary": "当前这批cs.IR领域生成式推荐的最新研究，延续了此前该方向面向工业级落地搭建完整技术栈的核心主线，在前序完成可信性评估规范、语义ID范式推理效率优化的基础上，进一步向语义ID技术的底层卡点梳理、机制适配、性能协同优化以及垂直场景延伸纵深推进，补全了此前落地路径中缺失的多维度底层支撑。\n\n系列工作首先完成了对码本基语义ID（SID）技术的全景式锚定，相关研究首次系统梳理了该技术作为生成式推荐实用化关键使能接口的发展脉络，提炼出当前该方向存在的五大核心瓶颈，明确SID的实际效用受多维度场景条件共同约束，同时提出了该领域的未来核心研究议程，为后续所有语义ID方向的研究划定了清晰的问题边界。在此基础上，两项针对性的机制优化工作分别填补了此前的技术空白：针对语义ID生成式推荐中长期被忽略的位置编码问题，提出无额外可学习参数的轻量结构感知位置建模方法SimPos，在4个真实数据集上最高实现24.88%的Recall@5性能提升，验证了场景定制化位置建模的显著增益；另一项Jev-GR框架则基于决策大模型完成语义ID的自回归预测，在亚马逊公开数据集上取得远优于现有基线的召回率表现，全链路验证了定制化模块的设计有效性。\n\n本次研究还实现了语义ID范式长期存在的索引解析精度、解码效率、多意图表达性三者固有矛盾的突破性解决，提出的LAMP语言对齐多意图并行解码框架，在取得显著性能超越的同时大幅降低推理延迟、提升系统吞吐，打破了此前三者不可兼得的技术局限。此外本次系列工作还将生成式推荐的技术边界从通用物品推荐拓展到了POI垂直场景，提出的AlignGPR渐进式类别协作语义对齐生成式POI推荐框架仅通过1.5B参数大模型的监督微调，就在三个真实数据集上实现相对最优基线最高15.99%的MRR提升，为不同垂直场景的生成式推荐落地提供了可直接复用的轻量适配路径。",
+      "matched_count": 5,
+      "paper_count_in_bucket": 5,
+      "titles_in_category": [
+        "From Category to Venue: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation",
+        "LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation",
+        "Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation",
+        "Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck",
+        "Does Positional Encoding Matter for Semantic ID-based Generative Recommendation?"
+      ],
+      "continuity_from_date": "2026-11-24"
+    },
+    "cs.LG": {
+      "summary": "本次cs.LG分类下新增的生成式推荐相关研究，延续了领域此前围绕工业实用化搭建全链路可靠性配套体系的核心演进主线，研究视角从前序工作关注的大模型路由调度、跨场景预训练模型迁移复用、因果反事实干预等外围支撑模块，进一步下沉到语义ID类生成式推荐主流技术路径的底层核心解码机制层面。\n\n本次收录的第一项研究瞄准该方向长期存在的索引解析精度、解码效率、多意图表达能力三者难以兼得的固有矛盾，提出语言对齐多意图并行解码框架LAMP，在公开数据集上取得远优于现有基线的推荐性能的同时，还大幅降低了推理延迟、提升系统吞吐，直接打破了长期约束语义ID生成式推荐规模化落地的性能不可能三角。\n\n另一项研究则聚焦该领域长期被忽略的位置编码适配性问题，指出通用展平序列化方案会耦合两类不同位置变异源的固有缺陷，提出无额外可学习参数的轻量结构感知位置建模方法SimPos，在4个真实推荐数据集上最高实现24.88%的Recall@5性能提升，明确验证了面向生成推荐场景做定制化基础组件设计的显著增益，为后续语义ID技术路线的迭代优化提供了此前未被关注的核心改进方向。",
+      "matched_count": 2,
+      "paper_count_in_bucket": 2,
+      "titles_in_category": [
+        "LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation",
+        "Does Positional Encoding Matter for Semantic ID-based Generative Recommendation?"
+      ],
+      "continuity_from_date": "2026-11-25"
+    }
+  }
+}
