@@ -1,0 +1,94 @@
+{
+  "keywords": [
+    "generative recommendation"
+  ],
+  "keyword_match_mode": "all_words",
+  "keyword_match_mode_note": "phrase=整句连续子串(最严); all_words=短语内每个词都出现(默认); any_word=短语内任一词出现",
+  "language": "Chinese",
+  "categories_meta_buckets": "论文按 arXiv 标签与 CATEGORIES 的交集分桶；JSONL 中 categories[0] 为「CATEGORIES 顺序下首个命中标签」（与 arXiv 声明顺序可能不同）；每主分区最多保留 10 条。",
+  "categories_env_order": [
+    "cs.IR",
+    "cs.CL",
+    "cs.LG",
+    "cs.AI",
+    "cs.SI"
+  ],
+  "categories_env": [
+    "cs.AI",
+    "cs.CL",
+    "cs.IR",
+    "cs.LG",
+    "cs.SI"
+  ],
+  "aggregate_revision": 2,
+  "stats_note": "unique_papers_in_input：进入本脚本时的 JSONL 行数（去重后）。jsonl_output_line_count：写回 *_AI_enhanced_*.jsonl 的行数（按主分区每区最多 10 篇）。各 categories.*.titles_in_category：该分区 meta 桶内当日全部相关论文，不是输出 JSONL；同一篇可因多标签出现在多个分区，故各分区 paper_count 之和可能大于 unique_papers_in_input。",
+  "unique_papers_in_input": 5,
+  "jsonl_output_line_count": 5,
+  "total_papers_before_filter": 5,
+  "all_papers_inventory": [
+    {
+      "id": "2612.16498",
+      "title": "Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2612.16875",
+      "title": "Large Language Models in Historical Studies: From Short Answer Scoring to Subject Indexing",
+      "primary_category": "cs.CL"
+    },
+    {
+      "id": "2612.16834",
+      "title": "Benchmarking Causal Machine Learning for Heterogeneous Dose-Response in African Smallholder Agriculture",
+      "primary_category": "cs.LG"
+    },
+    {
+      "id": "2612.16555",
+      "title": "AgeSafer: Aligning Interests and Age-appropriate Regulation in Child-oriented Trustworthy Recommendation Systems",
+      "primary_category": "cs.LG"
+    },
+    {
+      "id": "2612.15929",
+      "title": "From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning for Scalable, Robust and Predictable Recommendation",
+      "primary_category": "cs.AI"
+    }
+  ],
+  "categories": {
+    "cs.AI": {
+      "summary": "本次cs.AI分类下的生成式推荐相关研究延续了此前产业级生产底座迭代的核心脉络，在前期通过单通排序架构突破生成式推荐大候选集算力约束的基础上，进一步针对生成式内容大规模普及后候选库快速扩张催生的新系统性痛点展开攻坚，是对既有生产架构语义适配能力短板的关键补全，和此前侧重算力效率优化的研究方向形成互补。\n\n本次新提出的分层语义残差学习HSRL框架，以稳定基础语义的建模为核心锚点叠加细粒度语义信号的残差学习，针对性破解了此前大规模工业生成式推荐系统长期存在的可扩展性不足、监督信号稀疏、结果可预测性差三大核心挑战，且无需对现有级联推荐的检索、排序链路做大规模重构，适配性极强。\n\n该框架已在Meta的生产推荐全链路完成离线验证和线上A/B测试，在取得明确业务性能提升的同时，大幅增强了系统面对生成式内容快速迭代的鲁棒性。这也标志着领域的工业落地进程已经从前期突破算力瓶颈、跑通大候选集处理的第一阶段，进入到兼顾性能、稳定性、可预测性的全维度优化新阶段，后续这类通用型语义适配框架将进一步和已有的高效级联生产架构融合，为超大规模用户场景下生成式推荐的全量落地提供更完整的技术支撑。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning for Scalable, Robust and Predictable Recommendation"
+      ],
+      "continuity_from_date": "2026-12-08"
+    },
+    "cs.CL": {
+      "summary": "当前cs.CL领域生成式推荐向垂直细分场景下沉的整体演进趋势仍在延续，继此前先后落地高专业门槛B端法律服务、面向普通用户的位置生活服务场景之后，最新的研究进一步将生成式推荐相关的语义标注、特征对齐、大模型数据增强技术体系延伸到了历史人文专业研究这一此前尚未覆盖的全新垂类场景。\n\n该研究面向古典学专业文献主题标引这一学术资源精准关联、定向分发的核心前置任务，搭建了覆盖648个专业标签的分层多标签分类框架，基于古典学权威Gnomon文献数据库构建专属基准数据集，通过多组对照实验系统对比了零样本大语言模型、通用监督分类器、层级感知监督分类器三类方案的标引性能，同时配套完成了多款大模型在大学级希腊罗马史答题任务上的能力核验，验证了大模型生成合成数据做训练增强可有效提升标引效果的结论。\n\n和过往直接面向终端用户优化内容、服务推荐效果的研究导向不同，本次探索首次面向人文社科学术领域的专业文献组织需求展开实测，明确了经过微调的专用监督分类器相比零样本大模型在专业标引场景下鲁棒性更强、适配度更高的性能规律，为后续生成式推荐技术适配海量人文古籍、专业学术文献的智能索引、精准关联分发场景提供了可复用的基准数据集与实验参照范式。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "Large Language Models in Historical Studies: From Short Answer Scoring to Subject Indexing"
+      ],
+      "continuity_from_date": "2026-11-30"
+    },
+    "cs.IR": {
+      "summary": "当前cs.IR领域生成式推荐研究在延续此前向工业级落地攻坚的核心主线基础上，进一步从全链路系统可靠性精细化打磨向核心子模块的极致降本增效方向拓展。此前阶段收录的成果已陆续填补了生成式推荐误差传播机制剖析、非预期偏差审计、垂直场景适配边界量化等方向的研究空白，本次新增的研究则聚焦生成式推荐上游用户画像生成环节长期存在的大模型算力依赖度高的共性痛点，探索兼顾效果提升与部署成本压缩的全新技术路径。\n\n本次提出的ClozeRec框架首次将完形填空范式引入生成式用户画像构建流程，跳出了过往直接调用大模型生成自由格式画像后再做结构化解析的常规技术路线。该框架先从大模型预先生成的海量自由格式用户画像中提炼出有限规模的领域感知模板库，搭配搭载树注意力rollout加速机制的轻量强化学习策略，为不同用户匹配适配其行为特征的个性化模板子集，仅需定向填充操作即可直接输出标准化的结构化用户画像。\n\n该方案在训练与推理全链路均实现了计算开销的大幅压缩，最终实测推荐效果超越当前已公开的最优个性化推荐基线模型。这项研究既补上了生成式用户画像模块部署成本偏高的现有短板，也为后续生成式推荐系统进一步下沉至低算力边缘部署场景提供了高参考性的技术范式。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation"
+      ],
+      "continuity_from_date": "2026-12-09"
+    },
+    "cs.LG": {
+      "summary": "本次cs.LG分类下新收录的生成式推荐相关研究，承接了此前领域从底层机理探索向场景适配落地延伸的演进主线，跳出了前序阶段集中攻坚序列自迭代误差演化规律的纯理论研究视角，分别从冷门垂直涉农场景的评测体系搭建、主流消费推荐场景的可信合规对齐两个方向拓展了生成推荐技术的落地边界。\n\n其中面向非洲小农农业个性化肥料干预推荐的研究，将因果生成模型与真实农场采样数据、作物生长过程机理模型深度融合，搭建了领域专属的半合成异质性剂量响应基准数据集，首次系统性评测了主流前沿因果机器学习方案在农业个性化干预推荐任务上的实际表现，明确指出现有方案普遍存在估计精度与实际决策收益不对等、对低支持度处理区域的正性违背问题高度敏感的共性短板，为生成式推荐在涉农公共服务这类低数据密度、高决策容错要求的垂直场景落地补全了评测规范层面的支撑。\n\n另一项针对未成年群体的可信推荐研究，则提出了模型无关的儿童友好适配框架AgeSafer，通过嵌入适龄监管规则的生成式数据增强模块和自适应门控机制，在不降低原有推荐骨干模型准确率的前提下，大幅压低了向未成年用户推送不适龄内容的比例，突破了此前适龄推荐场景下“合规过滤必然损失用户个性化体验”的固有矛盾，实现了未成年人兴趣满足与适龄监管要求的双向对齐。\n\n两项新成果与此前领域产出的序列推荐稳定性几何分析框架形成互补，填补了生成式推荐在垂直冷门场景评测、消费端合规价值对齐方向的研究空白，也反映出当前生成式推荐的研究重心正在从底层性能优化，逐步转向面向不同细分场景的实用化价值校验的新阶段。",
+      "matched_count": 2,
+      "paper_count_in_bucket": 2,
+      "titles_in_category": [
+        "Benchmarking Causal Machine Learning for Heterogeneous Dose-Response in African Smallholder Agriculture",
+        "AgeSafer: Aligning Interests and Age-appropriate Regulation in Child-oriented Trustworthy Recommendation Systems"
+      ],
+      "continuity_from_date": "2026-12-09"
+    }
+  }
+}
