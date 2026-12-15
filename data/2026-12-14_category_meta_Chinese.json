@@ -1,0 +1,83 @@
+{
+  "keywords": [
+    "generative recommendation"
+  ],
+  "keyword_match_mode": "all_words",
+  "keyword_match_mode_note": "phrase=整句连续子串(最严); all_words=短语内每个词都出现(默认); any_word=短语内任一词出现",
+  "language": "Chinese",
+  "categories_meta_buckets": "论文按 arXiv 标签与 CATEGORIES 的交集分桶；JSONL 中 categories[0] 为「CATEGORIES 顺序下首个命中标签」（与 arXiv 声明顺序可能不同）；每主分区最多保留 10 条。",
+  "categories_env_order": [
+    "cs.IR",
+    "cs.CL",
+    "cs.LG",
+    "cs.AI",
+    "cs.SI"
+  ],
+  "categories_env": [
+    "cs.AI",
+    "cs.CL",
+    "cs.IR",
+    "cs.LG",
+    "cs.SI"
+  ],
+  "aggregate_revision": 2,
+  "stats_note": "unique_papers_in_input：进入本脚本时的 JSONL 行数（去重后）。jsonl_output_line_count：写回 *_AI_enhanced_*.jsonl 的行数（按主分区每区最多 10 篇）。各 categories.*.titles_in_category：该分区 meta 桶内当日全部相关论文，不是输出 JSONL；同一篇可因多标签出现在多个分区，故各分区 paper_count 之和可能大于 unique_papers_in_input。",
+  "unique_papers_in_input": 4,
+  "jsonl_output_line_count": 4,
+  "total_papers_before_filter": 4,
+  "all_papers_inventory": [
+    {
+      "id": "2612.22748",
+      "title": "Explainable Federated Model for Carbon Emission Monitoring and Policy Support",
+      "primary_category": "cs.LG"
+    },
+    {
+      "id": "2612.22469",
+      "title": "QuERA: LLM-Augmented Selective Noise Detection for Cost-Aware Knowledge Graph Quality Assurance",
+      "primary_category": "cs.LG"
+    },
+    {
+      "id": "2612.22270",
+      "title": "Automated Knowledge Graph Construction for Job Recommendation",
+      "primary_category": "cs.AI"
+    },
+    {
+      "id": "2612.21787",
+      "title": "Personalized Visual Representation Alignment for Generative Multimodal Recommendation",
+      "primary_category": "cs.IR"
+    }
+  ],
+  "categories": {
+    "cs.AI": {
+      "summary": "此前cs.AI分类下的生成式推荐相关研究已完成算力瓶颈突破、大候选集适配的第一阶段落地，进入兼顾性能、稳定性、可预测性的全维度优化周期，本次收录的研究跳出了此前侧重通用工业生产底座迭代的单一脉络，将生成式AI、多模态对齐、知识增强等领域沉淀的技术能力与细分场景的刚性约束深度绑定，进一步拓展了生成式推荐技术体系的应用边界。\n\n面向生成式多模态推荐长期存在的通用视觉特征无法捕获个性化偏好、大语言模型高层视觉特征利用率不足的核心痛点，本次新提出的PerVRA个性化视觉表示对齐框架依托双对比学习的定制模块完成特征层优化，在真实数据集上性能显著优于现有强基线，补全了当前生成式多模态推荐的底层语义适配短板。同时研究界也在探索垂直领域生成式推荐的知识底座搭建范式：本次公开的自动化职位推荐知识图谱构建流水线，系统对比了不同大模型、提示策略搭配下的GNN排序效果与供需双侧公平性表现，证实自动生成的知识图谱训练的排序模型性能显著优于传统纯文本基线，为招聘这类强领域属性的生成式推荐场景提供了可直接复用的全链路方案。\n\n本次收录成果还呈现出生成式推荐关联技术向外溢出的全新趋势，不同于此前研究全部聚焦推荐系统自身优化的特征，领域沉淀的可解释联邦学习机制、大模型增强的知识图谱质量校验技术，已经被拓展应用到碳排放监测政策生成、低成本知识图谱质量保障等非传统推荐场景，充分验证了生成式推荐技术体系下语义建模、隐私友好决策、知识增强推理能力的跨领域迁移价值，为后续相关技术向各行业决策场景的全面渗透提供了更多可能性。",
+      "matched_count": 4,
+      "paper_count_in_bucket": 4,
+      "titles_in_category": [
+        "Explainable Federated Model for Carbon Emission Monitoring and Policy Support",
+        "QuERA: LLM-Augmented Selective Noise Detection for Cost-Aware Knowledge Graph Quality Assurance",
+        "Automated Knowledge Graph Construction for Job Recommendation",
+        "Personalized Visual Representation Alignment for Generative Multimodal Recommendation"
+      ],
+      "continuity_from_date": "2026-12-10"
+    },
+    "cs.IR": {
+      "summary": "当前cs.IR领域生成式推荐研究在延续此前向核心子模块极致优化、平衡效果增益与部署成本的攻坚主线上，进一步从纯文本类生成推荐场景向多模态生成推荐的细分技术痛点延伸，本次新增成果跳出了此前聚焦生成式用户画像模块降本增效的探索方向，开始针对多模态生成推荐中长期被忽略的视觉特征适配短板开展针对性突破。\n\n本次提出的PerVRA个性化视觉表征对齐框架，锚定现有依托视觉语言模型的生成多模态推荐方法普遍存在的两大核心缺陷展开设计：一是通用预训练视觉特征无法精准捕获用户个性化偏好，二是高层大语言模型层的视觉特征未得到充分利用，框架通过搭载双对比学习机制的两个定制功能模块，实现了用户偏好和多模态物品视觉特征的细粒度对齐。\n\n实测结果显示该框架在两个公开真实数据集上的表现显著优于当前已有的各类强基线方法。这类研究将此前生成式推荐子模块精细化打磨的技术思路从文本侧的用户画像生成环节，拓展到了多模态特征交互的核心链路，进一步完善了生成式推荐面向多模态消费场景落地的技术拼图，也为后续兼顾个性化精度和特征利用效率的多模态生成推荐方案提供了新的范式参考。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "Personalized Visual Representation Alignment for Generative Multimodal Recommendation"
+      ],
+      "continuity_from_date": "2026-12-10"
+    },
+    "cs.LG": {
+      "summary": "本次cs.LG分类下收录的生成式推荐相关最新研究，延续了此前领域从底层性能优化转向细分场景实用化价值校验的整体演进主线，进一步跳出了前序阶段集中探索消费端、涉农公共服务类场景落地的覆盖范围，向公共治理、知识工程配套工具类的泛生成式决策支撑场景拓展技术落地边界。\n\n第一项面向碳排放监测与政策支撑的研究，将联邦学习与可解释人工智能技术深度融合，在不获取各方原始隐私排放数据的前提下完成分布式模型训练，通过覆盖局部、全局维度的双路径可解释性分析，自动生成通俗易懂的差异化减排政策建议，为跨尺度环境治理的决策场景提供了兼顾隐私合规与生成式决策可解释性的可行技术方案。另一项QuERA框架则将大语言模型增强的语义理解能力与知识图谱推理机制结合，面向成本感知的知识图谱质量保障场景搭建了新型神经符号语义噪声检测器，在公开基准上实现了远超现有方案的噪声检测精度，同时大幅压缩了需要人工审核的三元组规模，为生成式推荐体系高度依赖的上游结构化知识底座的高效治理提供了全新的技术路径。\n\n和此前聚焦生成推荐直接面向终端用户的输出优化、场景适配的研究方向不同，本次两项新成果均从生成式技术的辅助决策、底座支撑属性出发，拓展了生成式技术不直接面向用户内容输出、而是服务于决策全流程合规性、高效性提升的全新研究分支，也反映出生成式推荐相关的技术落地正在从直接的终端服务输出，进一步向全链路上下游的配套支撑体系渗透的全新发展趋势。",
+      "matched_count": 2,
+      "paper_count_in_bucket": 2,
+      "titles_in_category": [
+        "Explainable Federated Model for Carbon Emission Monitoring and Policy Support",
+        "QuERA: LLM-Augmented Selective Noise Detection for Cost-Aware Knowledge Graph Quality Assurance"
+      ],
+      "continuity_from_date": "2026-12-10"
+    }
+  }
+}
