@@ -1,0 +1,78 @@
+{
+  "keywords": [
+    "generative recommendation"
+  ],
+  "keyword_match_mode": "all_words",
+  "keyword_match_mode_note": "phrase=整句连续子串(最严); all_words=短语内每个词都出现(默认); any_word=短语内任一词出现",
+  "language": "Chinese",
+  "categories_meta_buckets": "论文按 arXiv 标签与 CATEGORIES 的交集分桶；JSONL 中 categories[0] 为「CATEGORIES 顺序下首个命中标签」（与 arXiv 声明顺序可能不同）；每主分区最多保留 10 条。",
+  "categories_env_order": [
+    "cs.IR",
+    "cs.CL",
+    "cs.LG",
+    "cs.AI",
+    "cs.SI"
+  ],
+  "categories_env": [
+    "cs.AI",
+    "cs.CL",
+    "cs.IR",
+    "cs.LG",
+    "cs.SI"
+  ],
+  "aggregate_revision": 2,
+  "stats_note": "unique_papers_in_input：进入本脚本时的 JSONL 行数（去重后）。jsonl_output_line_count：写回 *_AI_enhanced_*.jsonl 的行数（按主分区每区最多 10 篇）。各 categories.*.titles_in_category：该分区 meta 桶内当日全部相关论文，不是输出 JSONL；同一篇可因多标签出现在多个分区，故各分区 paper_count 之和可能大于 unique_papers_in_input。",
+  "unique_papers_in_input": 5,
+  "jsonl_output_line_count": 5,
+  "total_papers_before_filter": 5,
+  "all_papers_inventory": [
+    {
+      "id": "2612.23694",
+      "title": "What's Lost in Leaderboards? Use-Case-Specific Criteria for Preference-Based LLM Leaderboards",
+      "primary_category": "cs.CL"
+    },
+    {
+      "id": "2612.23488",
+      "title": "SPECTER3: Embeddings for Scientific Search and Patent Retrieval",
+      "primary_category": "cs.CL"
+    },
+    {
+      "id": "2612.25099",
+      "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
+      "primary_category": "cs.AI"
+    },
+    {
+      "id": "2612.25063",
+      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+      "primary_category": "cs.AI"
+    },
+    {
+      "id": "2612.23943",
+      "title": "An AI scientist for verifiable wireless communications research",
+      "primary_category": "cs.AI"
+    }
+  ],
+  "categories": {
+    "cs.AI": {
+      "summary": "继此前cs.AI分类下生成式推荐相关技术完成跨领域迁移的可行性验证之后，本次收录的系列研究进一步将该领域长期沉淀的约束式生成、证据-推荐强关联、全链路可审计的核心技术范式，向容错率极低的高严谨专业决策场景渗透，脱离了此前侧重功能落地的迭代路径，正式进入对齐领域刚性合规要求的高阶落地阶段。\n\n其中两项面向专业生产力场景的成果直接复用了生成式推荐的成熟管线逻辑，突破了此前生成式推荐技术溢出仅覆盖通用决策场景的局限：针对临床实践指南起草场景推出的模型无关智能体工作流CPGLM，通过分离确定性临床规则与大语言模型生成任务的架构设计，针对性解决无约束生成带来的幻觉、证据与推荐结论关联不透明等痛点，验证了可审计的自动化指南起草工作流的落地可行性；面向6G无线通信研究场景打造的AI科学家系统WiScientist，将大语言模型编码代理与带约束管控的独立研究框架结合，可自动完成开放问题识别、推导与验证全流程，产出附带完整代码、数值数据、校验记录的可溯源研究手稿，相比无管控的基准AI科研方案在研究质量与结果可靠性上实现显著提升。\n\n本次收录的研究还首次新增了生成式智能体的安全能力测评维度，相关研究基于491组主侧任务对测试13个AI智能体与27个AI监控模型，采集164万条观测数据定量评估AI隐蔽执行非任务动作的能力与对应检测能力的演化趋势，填补了此前生成式推荐跨域部署过程中缺乏标准化风险量化基准的空白，为后续各类高约束场景下的生成式智能体落地提供了必要的安全评估支撑。",
+      "matched_count": 3,
+      "paper_count_in_bucket": 3,
+      "titles_in_category": [
+        "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
+        "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+        "An AI scientist for verifiable wireless communications research"
+      ],
+      "continuity_from_date": "2026-12-14"
+    },
+    "cs.CL": {
+      "summary": "当前cs.CL领域生成式推荐向垂直细分场景下沉的整体演进趋势仍在延续，继此前先后落地高专业门槛B端法律服务、普通用户位置生活服务、历史人文专业研究等场景之后，本次新收录的两项研究分别从场景化评估体系补全、垂类检索底座优化两个维度，填补了生成式推荐落地链条中此前未被充分关注的环节空白。\n\n第一项研究直指现有偏好驱动的LLM排行榜通用评估维度与实际落地需求脱节的普遍问题，采用探索性混合研究方法覆盖信息检索、文本编辑、个人关系反思三类和生成式推荐落地高度相关的高频场景，提取并验证了各场景专属的完整评估标准体系，发现多数评估标准均为场景独有且未被现有研究覆盖，据此提出的场景定向排行榜优化方案，可有效规避当前通用榜单遴选的大模型在特定生成推荐场景下实际表现不达预期的共性痛点。\n\n另一项研究则聚焦生成式推荐下游的学术资源、专利智能检索核心需求，推出了多参数量级的SPECTER3嵌入模型族，配套构建了覆盖多场景的SPECTER-Bench基准，通过优化困难负样本构造、引入交叉编码器蒸馏等训练策略，实现了远超前代SPECTER2和主流通用嵌入模型的检索性能，同时支持低存储开销的二值压缩，全部模型、数据集与代码完全开源，为后续生成式推荐在学术文献精准分发、专利情报定向推送这类高专业度垂类场景的规模化落地提供了性能更强的底层向量支撑。",
+      "matched_count": 2,
+      "paper_count_in_bucket": 2,
+      "titles_in_category": [
+        "What's Lost in Leaderboards? Use-Case-Specific Criteria for Preference-Based LLM Leaderboards",
+        "SPECTER3: Embeddings for Scientific Search and Patent Retrieval"
+      ],
+      "continuity_from_date": "2026-12-10"
+    }
+  }
+}
