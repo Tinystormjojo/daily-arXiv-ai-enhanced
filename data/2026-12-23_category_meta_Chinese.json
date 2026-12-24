@@ -1,0 +1,46 @@
+{
+  "keywords": [
+    "generative recommendation"
+  ],
+  "keyword_match_mode": "all_words",
+  "keyword_match_mode_note": "phrase=整句连续子串(最严); all_words=短语内每个词都出现(默认); any_word=短语内任一词出现",
+  "language": "Chinese",
+  "categories_meta_buckets": "论文按 arXiv 标签与 CATEGORIES 的交集分桶；JSONL 中 categories[0] 为「CATEGORIES 顺序下首个命中标签」（与 arXiv 声明顺序可能不同）；每主分区最多保留 10 条。",
+  "categories_env_order": [
+    "cs.IR",
+    "cs.CL",
+    "cs.LG",
+    "cs.AI",
+    "cs.SI"
+  ],
+  "categories_env": [
+    "cs.AI",
+    "cs.CL",
+    "cs.IR",
+    "cs.LG",
+    "cs.SI"
+  ],
+  "aggregate_revision": 2,
+  "stats_note": "unique_papers_in_input：进入本脚本时的 JSONL 行数（去重后）。jsonl_output_line_count：写回 *_AI_enhanced_*.jsonl 的行数（按主分区每区最多 10 篇）。各 categories.*.titles_in_category：该分区 meta 桶内当日全部相关论文，不是输出 JSONL；同一篇可因多标签出现在多个分区，故各分区 paper_count 之和可能大于 unique_papers_in_input。",
+  "unique_papers_in_input": 1,
+  "jsonl_output_line_count": 1,
+  "total_papers_before_filter": 1,
+  "all_papers_inventory": [
+    {
+      "id": "2612.39556",
+      "title": "Endogenous amplification on TikTok during a crisis event",
+      "primary_category": "cs.SI"
+    }
+  ],
+  "categories": {
+    "cs.SI": {
+      "summary": "此前cs.SI领域生成式推荐相关研究已完成从系统性能优化、内生偏差治理到生成分发生态公平性审计、黑灰产隐蔽协同操纵风险排查的完整脉络延伸，本次新收录的研究进一步将研究边界从人为外部操纵场景拓展到了危机事件下平台内容生态的自组织涌现规律维度，开辟了新的细分研究落点。\n\n本次公开的实证研究以2024年10月西班牙瓦伦西亚DANA洪灾事件中的TikTok生成分发内容为分析对象，引入贝叶斯霍克斯建模框架对全量视频发布时序做拆解，分别量化不同危机叙事下内容发布行为的外生事件驱动贡献和平台内生自激放大效应占比，证实仅靠外部危机事件驱动完全无法解释观测到的内容发布时序模式，不同叙事的内生放大强度、演化时间尺度存在显著异质性。\n\n该成果打破了此前相关领域默认危机场景下内容传播完全由外部事件节奏主导的普遍假设，补上了生成式推荐生态研究中危机场景内容自激传播规律的量化证据缺口，也为后续生成式推荐系统搭建公共危机叙事动态管控能力、提前识别并干预恶意叙事的内生放大路径提供了可直接复用的量化测算工具。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "Endogenous amplification on TikTok during a crisis event"
+      ],
+      "continuity_from_date": "2026-11-19"
+    }
+  }
+}
