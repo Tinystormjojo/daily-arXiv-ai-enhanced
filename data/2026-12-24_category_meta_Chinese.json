@@ -1,0 +1,90 @@
+{
+  "keywords": [
+    "generative recommendation"
+  ],
+  "keyword_match_mode": "all_words",
+  "keyword_match_mode_note": "phrase=整句连续子串(最严); all_words=短语内每个词都出现(默认); any_word=短语内任一词出现",
+  "language": "Chinese",
+  "categories_meta_buckets": "论文按 arXiv 标签与 CATEGORIES 的交集分桶；JSONL 中 categories[0] 为「CATEGORIES 顺序下首个命中标签」（与 arXiv 声明顺序可能不同）；每主分区最多保留 10 条。",
+  "categories_env_order": [
+    "cs.IR",
+    "cs.CL",
+    "cs.LG",
+    "cs.AI",
+    "cs.SI"
+  ],
+  "categories_env": [
+    "cs.AI",
+    "cs.CL",
+    "cs.IR",
+    "cs.LG",
+    "cs.SI"
+  ],
+  "aggregate_revision": 2,
+  "stats_note": "unique_papers_in_input：进入本脚本时的 JSONL 行数（去重后）。jsonl_output_line_count：写回 *_AI_enhanced_*.jsonl 的行数（按主分区每区最多 10 篇）。各 categories.*.titles_in_category：该分区 meta 桶内当日全部相关论文，不是输出 JSONL；同一篇可因多标签出现在多个分区，故各分区 paper_count 之和可能大于 unique_papers_in_input。",
+  "unique_papers_in_input": 4,
+  "jsonl_output_line_count": 4,
+  "total_papers_before_filter": 4,
+  "all_papers_inventory": [
+    {
+      "id": "2612.41137",
+      "title": "Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2612.40880",
+      "title": "SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2612.40566",
+      "title": "Generalizable Generative Recommendation with Relationship-Aware Code Indices",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2612.40361",
+      "title": "Mining Community Profiles in LLM-Contaminated Social Data",
+      "primary_category": "cs.CL"
+    }
+  ],
+  "categories": {
+    "cs.AI": {
+      "summary": "本次cs.AI分类下的生成式推荐相关研究延续了此前以底层核心组件优化夯实大规模落地技术底座的发展路径，承接过往针对离散语义ID技术路线补全关键短板的研究脉络，在前序研究推出的尺度感知标识符SIGER解决残差量化构造语义标识时跨层分解冗余、标识符碰撞率偏高共性痛点的基础上，进一步聚焦该路线此前尚未被覆盖的工业落地卡点开展定向突破。\n\n本次新发布的研究针对现有生成式推荐语义ID方案普遍存在的多级独立码本限制令牌跨位置复用、高频项前缀分布聚集的两类核心缺陷，提出了LARS-NTB创新框架，通过共享稀疏语义ID的全新设计，突破了过往语义ID优化方案大多仅能适配单一生成范式的局限。\n\n该框架可同时在自回归、并行生成式推荐两类主流部署场景下实现显著性能提升，进一步拓展了离散语义ID技术体系的适配边界，为采用不同生成架构的生成式推荐系统提供了可通用复用的语义标识优化方案，也为后续生成式推荐多范式统一语义空间的构建打下了前期技术基础。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation"
+      ],
+      "continuity_from_date": "2026-12-22"
+    },
+    "cs.CL": {
+      "summary": "cs.CL领域生成式推荐方向此前持续推进多语言场景下的语义对齐、输出可信校验的规范体系建设，研究重心多聚焦推荐生成环节本身的偏差修正与性能优化，本次新收录的研究首次将可信治理视角延伸到生成推荐上游训练数据源的污染溯源场景，拓展了该领域的研究边界。\n\n针对当前社交聚合数据作为生成推荐核心训练与用户行为参考数据源，已普遍混入大量LLM生成内容、导致提取的社区画像无法反映真实人类用户特征的行业痛点，该研究提出了MCP-LLM部分识别框架，可在受污染的混合数据中高效恢复真实人类社区画像，相较现有最优基线方法可显著降低画像误差，同时具备极高的计算效率。\n\n这一成果填补了此前生成式推荐全链路可信治理体系中上游数据层的研究空白，可直接嵌入各类生成推荐系统的前置数据预处理模块，避免受污染数据生成的伪用户偏好干扰后续跨语言推荐的候选集生成，为此前已明确的物理可行性、规则许可性双维度用户偏好问询机制提供了更可靠的上游数据支撑，进一步完善了生成式推荐全流程的需求精准对齐逻辑。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "Mining Community Profiles in LLM-Contaminated Social Data"
+      ],
+      "continuity_from_date": "2026-12-22"
+    },
+    "cs.IR": {
+      "summary": "当前cs.IR领域生成式推荐研究延续了此前回归基础底层环节优化、夯实通用性能底座的攻坚主线，本次新收录的3项研究在离散语义标识体系迭代、跨交互场景泛化能力补全、低信息量用户场景适配三个方向实现了新的技术突破，与此前已覆盖的多动态偏好解耦、低冗余语义标识构造等成果形成互补，进一步拓宽了生成式推荐的落地适配边界。\n针对此前语义标识符相关研究尚未解决的跨生成范式适配难题，本次收录的两项相关工作分别从不同维度完成了技术升级。其中LARS-NTB框架跳出了现有多级独立码本方案令牌复用率低、高频项前缀分布聚集的固有缺陷，通过共享稀疏语义ID的创新设计，首次在自回归、并行两类生成式推荐场景下同步实现显著效果提升；另一项GenGR泛化生成推荐框架则引入了关系感知代码索引机制，将码本内代码的局部邻域关联信息融入监督训练与全流程解码，在公开基准上取得了优于现有基线的排序性能，尤其在训练集见过物品但未出现过的交互转换场景下获得了稳定的一致增益，补足了传统码本方案对隐式交互关联建模不足的短板。\n本次收录的研究还首次将生成式推荐的优化触角延伸到短行为序列的前置增强环节，提出了模型无关的SARAF序列增强框架，结合大语言模型推理能力与AI反馈直接偏好优化机制，针对性解决了电商场景下短用户行为序列信息稀疏制约序列建模效果的长期痛点，无需改动原有生成推荐骨干结构即可大幅提升前沿序列推荐模型的表现，为低活跃度用户占比高的现实业务场景提供了成本极低的生成式推荐性能优化路径。",
+      "matched_count": 3,
+      "paper_count_in_bucket": 3,
+      "titles_in_category": [
+        "Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation",
+        "SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback",
+        "Generalizable Generative Recommendation with Relationship-Aware Code Indices"
+      ],
+      "continuity_from_date": "2026-12-22"
+    },
+    "cs.SI": {
+      "summary": "此前cs.SI领域生成式推荐相关研究已形成从系统性能优化、内生偏差治理、生态公平性审计、黑灰产操纵风险排查到危机场景内容自激传播规律量化的完整研究脉络，本次新收录的成果进一步将研究边界从下游分发传播环节的管控，延伸到了上游原始社交数据层的LLM污染治理全新维度，开辟了新的细分技术落点。\n\n本次公开的研究针对性提出MCP-LLM部分识别框架，专门应对当前社交平台数据广泛混入大语言模型生成内容的现实痛点：在LLM内容污染的场景下，平台基于观测聚合数据生成的社区画像完全无法准确反映真实人类成员的特征，直接干扰生成式推荐的用户画像训练基础。实测结果显示，该框架相比现有最优基线方法可显著降低画像恢复误差，同时具备极高的计算效率。\n\n不同于此前相关研究多聚焦生成式推荐运行全流程中后段的问题排查与干预，本次成果锚定最上游的数据源污染问题，可为生成式推荐系统提供轻量的真实社区特征校准工具，从源头降低因画像失真引发的后续推荐偏差、恶意叙事非预期放大等连锁风险，也为后续LLM大规模渗透背景下的社交生态基础数据治理研究提供了可直接复用的核心技术支撑。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "Mining Community Profiles in LLM-Contaminated Social Data"
+      ],
+      "continuity_from_date": "2026-12-23"
+    }
+  }
+}
