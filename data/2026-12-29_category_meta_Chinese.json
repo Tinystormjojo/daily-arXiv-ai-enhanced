@@ -1,0 +1,90 @@
+{
+  "keywords": [
+    "generative recommendation"
+  ],
+  "keyword_match_mode": "all_words",
+  "keyword_match_mode_note": "phrase=整句连续子串(最严); all_words=短语内每个词都出现(默认); any_word=短语内任一词出现",
+  "language": "Chinese",
+  "categories_meta_buckets": "论文按 arXiv 标签与 CATEGORIES 的交集分桶；JSONL 中 categories[0] 为「CATEGORIES 顺序下首个命中标签」（与 arXiv 声明顺序可能不同）；每主分区最多保留 10 条。",
+  "categories_env_order": [
+    "cs.IR",
+    "cs.CL",
+    "cs.LG",
+    "cs.AI",
+    "cs.SI"
+  ],
+  "categories_env": [
+    "cs.AI",
+    "cs.CL",
+    "cs.IR",
+    "cs.LG",
+    "cs.SI"
+  ],
+  "aggregate_revision": 2,
+  "stats_note": "unique_papers_in_input：进入本脚本时的 JSONL 行数（去重后）。jsonl_output_line_count：写回 *_AI_enhanced_*.jsonl 的行数（按主分区每区最多 10 篇）。各 categories.*.titles_in_category：该分区 meta 桶内当日全部相关论文，不是输出 JSONL；同一篇可因多标签出现在多个分区，故各分区 paper_count 之和可能大于 unique_papers_in_input。",
+  "unique_papers_in_input": 4,
+  "jsonl_output_line_count": 4,
+  "total_papers_before_filter": 4,
+  "all_papers_inventory": [
+    {
+      "id": "2612.46318",
+      "title": "ColdCast: Building and Operating a Generative Audience Index for Cold-Start Commerce Videos",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2612.45916",
+      "title": "Learning spatiotemporal preferences from online travelogues for tourist itinerary planning",
+      "primary_category": "cs.IR"
+    },
+    {
+      "id": "2612.46971",
+      "title": "An Audited LLM Framework and Synthetic Text Dataset for Structuring Rectal Cancer MRI Narratives",
+      "primary_category": "cs.CL"
+    },
+    {
+      "id": "2612.46119",
+      "title": "Same Checkpoints, Opposite Conclusions: How Evaluation Choices Shape Measured Evidence Use Across Post-Training",
+      "primary_category": "cs.CL"
+    }
+  ],
+  "categories": {
+    "cs.AI": {
+      "summary": "当前cs.AI分类下的生成式推荐相关研究，在前期已完成离散语义ID多范式通用优化底座搭建的基础上，研究重心开始从底层模型组件的性能提优，向保障技术迭代全流程可信度的评估标准化方向延伸，填补了此前该领域长期未被充分关注的评估体系建设空白。\n\n本次新收录的大语言模型后训练相关实证研究，首次针对生成式推荐场景大模型常用的证据复用能力评估开展了系统性的对照校验，通过大规模控制变量实验证实，prompt格式、生成长度限制等极易被忽略的评估设置差异，会对同一基座的证据使用效果测算得出完全相反的结论，打破了过往生成式推荐相关能力评估默认评估设置中立的隐含前提。\n\n该研究最终输出的大模型证据使用类评估的标准化最佳实践规范，可直接适配现阶段生成式推荐领域检索增强召回用户行为特征、参考实时场景信息生成推荐结果的典型落地流程，能够有效避免不同研发团队在迭代生成式推荐模块时，因评估口径不统一导致的性能对比失真、优化方向误判等问题，也为后续跨架构生成式推荐系统的公平性能对标提供了统一的参照基准。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "Same Checkpoints, Opposite Conclusions: How Evaluation Choices Shape Measured Evidence Use Across Post-Training"
+      ],
+      "continuity_from_date": "2026-12-24"
+    },
+    "cs.CL": {
+      "summary": "此前cs.CL领域生成式推荐方向的可信治理体系建设已逐步覆盖上游训练数据污染溯源、推荐生成端偏差修正等全链路环节，研究重心长期围绕推荐系统本身的效果优化与风险防控展开，本次新收录的两项研究进一步将该领域沉淀的可信校验、标准化建设思路向外延伸，为生成式技术跨垂直场景落地的共性基础短板提供解决方案。\n\n第一项研究面向强监管的医疗临床NLP场景，搭建了经审计的大语言模型生成框架，配套开源包含1000组样本的直肠癌MRI放射叙事配对数据集，完成了6类开源、闭源大模型的非结构化报告转结构化字段任务的性能基准测试。这套完全公开可及的压力测试资源，恰好填补了医疗等合规要求严苛的垂直领域生成式推荐落地适配缺乏公开验证基准的空白，可为医疗健康类内容生成推荐的合规性校验提供可复用的测试底座。\n\n第二项研究则聚焦大模型证据复用行为的评估偏误核心问题，通过大规模对照实验证实，提示词格式、生成长度限制等细微的评估设置差异，都可能让大模型证据使用行为的测量结果出现完全相反的结论。据此提出的大模型证据使用相关评估的标准化最佳实践，可直接破解当前生成式推荐效果评测中规则不统一、结果难以复现的行业共性痛点，为现有生成式推荐全链路可信治理体系补上了评估环节的规范缺口，推动该领域的性能校验从零散的自定义方案逐步向统一的行业标准过渡。",
+      "matched_count": 2,
+      "paper_count_in_bucket": 2,
+      "titles_in_category": [
+        "An Audited LLM Framework and Synthetic Text Dataset for Structuring Rectal Cancer MRI Narratives",
+        "Same Checkpoints, Opposite Conclusions: How Evaluation Choices Shape Measured Evidence Use Across Post-Training"
+      ],
+      "continuity_from_date": "2026-12-24"
+    },
+    "cs.IR": {
+      "summary": "当前cs.IR领域生成式推荐研究延续了此前夯实技术底座、拓宽落地适配边界的攻坚主线，本次新收录的两项工作跳出了过往多数研究聚焦通用基准性能打磨的路径，分别向冷启动工业级系统全链路部署、非交易类垂直场景个性化生成两个此前覆盖不足的方向延伸，进一步补全了生成式推荐从实验室方案到真实场景规模化应用的拼图。\n\n本次收录的面向冷启动电商视频的ColdCast生成式受众索引系统，突破了传统双塔推荐模型必须依赖前期用户交互反馈的限制，仅依托冷启动阶段即可低成本获取的视频转录文本、商品属性数据，即可调用语言模型生成受众编码并搭建倒排索引，离线测试结果显著优于传统双塔基线，上线开展的20天全渠道双边实验也观测到核心交易指标正向增长，是目前少有的公开披露全链路部署细节的生成式冷启动推荐工业级实践，仅当前阶段暂无法完全剥离生成模块的独立贡献，后续仍有待完成更精准的效果归因。\n\n另一项面向文旅场景的研究则将生成式推荐的优化触角延伸到了非交易类的行程规划领域，搭建了覆盖非结构化偏好挖掘到生成决策的完整技术框架：首先依托大语言模型从公开在线游记中提取多日旅游行程数据，再通过空间感知最大熵逆强化学习模型自动学习游客的时空出行偏好，最终输出高质量的个性化多日旅游行程，在粤港澳大湾区游记数据集上的实验验证了其路径相关指标显著优于现有基线，为生成式推荐在生活服务类非交互场景的落地提供了可复用的技术思路。",
+      "matched_count": 2,
+      "paper_count_in_bucket": 2,
+      "titles_in_category": [
+        "ColdCast: Building and Operating a Generative Audience Index for Cold-Start Commerce Videos",
+        "Learning spatiotemporal preferences from online travelogues for tourist itinerary planning"
+      ],
+      "continuity_from_date": "2026-12-24"
+    },
+    "cs.LG": {
+      "summary": "本次cs.LG分类下的生成式推荐相关研究，延续了此前领域持续向全链路上下游、跨垂类场景渗透的整体演进主线，在前期核心组件效能优化、系统安全攻防两个维度的研究基础上，进一步将落地探索的边界延伸到了文旅出行规划这一此前覆盖较少的线下生活服务场景。\n\n该研究跳出了生成式推荐普遍依赖平台沉淀的用户结构化交互日志的常规范式，创新性融合大语言模型的非结构化信息提取能力与逆强化学习的偏好建模优势，先从公开在线游记这类低门槛、海量分布的非结构化数据中自动提取多日旅游行程样本，再通过自研的空间感知最大熵逆强化学习模型SA-MEIRL精准学习游客的时空出行偏好，有效破解了文旅场景下用户行为交互数据稀疏的普遍痛点。\n\n不同于前序研究大多聚焦通用生成式推荐系统的底层能力补全，本次面向旅游行程生成的实证研究，在粤港澳大湾区的真实游记数据集上验证了方案相对现有基线的路径相关指标显著性能优势，证明生成式推荐技术框架完全可以适配线下非标准化的长序列决策生成需求，也为后续生成式推荐向更多低数据密度的实体服务垂类渗透提供了可复用的技术落地参考。",
+      "matched_count": 1,
+      "paper_count_in_bucket": 1,
+      "titles_in_category": [
+        "Learning spatiotemporal preferences from online travelogues for tourist itinerary planning"
+      ],
+      "continuity_from_date": "2026-12-22"
+    }
+  }
+}
